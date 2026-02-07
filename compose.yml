@@ -1,38 +1,27 @@
 version: "3.8"
 
 services:
-  db:
-    image: mariadb:10.6
-    container_name: mariadb
-    restart: always
-    environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: easycrud
-      MYSQL_USER: easycrud
-      MYSQL_PASSWORD: easycrud
-    ports:
-      - "3306:3306"
-    volumes:
-      - mariadb_db:/var/lib/mysql
-
   backend:
     build:
       context: ./backend
       dockerfile: dockerfile
+    container_name: easycrud-backend
     ports:
       - "8080:8080"
-    depends_on:
-      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://database-1.cmlwsgkisspu.us-east-1.rds.amazonaws.com:3306/student_db
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: admin123
+    restart: always
 
   frontend:
     build:
       context: ./frontend
       dockerfile: dockerfile
+    container_name: easycrud-frontend
     ports:
       - "80:80"
     depends_on:
       - backend
-
-volumes:
-  mariadb_db:
+    restart: always
 
